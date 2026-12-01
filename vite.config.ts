@@ -3,11 +3,9 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  devtools: {
-    apply: 'serve',
+  plugins: [react(), tailwindcss()],
+  build: {
+    // La scène Three.js est chargée à la demande dans un chunk séparé.
+    chunkSizeWarningLimit: 1100,
   },
-  plugins: [
-    react(),
-    tailwindcss(),
-  ],
 })

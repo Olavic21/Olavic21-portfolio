@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# OLAVIC21 — Digital Universe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personnel d'Olama Victoire Aimé (OLAVIC21), étudiant ingénieur à SUP'PTIC (ITT3-IR).
 
-Currently, two official plugins are available:
+> Beyond Code. Building the Digital World.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + TypeScript (Vite 8)
+- Tailwind CSS 4
+- Framer Motion (apparitions et transitions, désactivées avec `prefers-reduced-motion`)
+- Three.js / React Three Fiber / Drei (scène chargée à la demande, avec repli SVG si WebGL est indisponible)
+- Lucide React (icônes)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Structure
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/
+├── App.tsx                  Composition de la page
+├── context/                 Langue FR/EN (context + persistance localStorage)
+├── data/content.ts          Contenu bilingue typé (source unique de vérité)
+├── hooks/                   Détection de la section active
+├── components/              Header, Hero, About, Skills, Projects,
+│                            Experience, Contact, Footer + primitives partagées
+└── scenes/DigitalUniverse   Scène 3D et son repli statique
 ```
+
+## Commandes
+
+```bash
+npm install
+npm run dev      # serveur de développement
+npm run lint     # ESLint
+npm run build    # contrôle TypeScript + build de production
+npm run preview  # prévisualisation du build
+```
+
+## Déploiement (Vercel)
+
+1. Importer le dépôt sur Vercel (framework : Vite).
+2. Build command : `npm run build` ; Output directory : `dist`.
+3. Déployer, puis remplacer dans `index.html` les URL Open Graph relatives
+   (`/og-image.png`) par l'URL absolue du domaine final.
+
+Aucune variable d'environnement n'est nécessaire. Le formulaire utilise FormSubmit
+et l'adresse `aimeolama27@gmail.com` : la première soumission nécessite la
+confirmation du service par e-mail.
